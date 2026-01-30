@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>هدية لسوستي</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  background:black;
+  color:white;
+  font-family:'Cairo',sans-serif;
+  overflow:hidden;
+  text-align:center;
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .8s ease;
+}
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+button{
+  margin:15px;
+  padding:14px 36px;
+  font-size:22px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(135deg,#ff4f9a,#ff85c1);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,79,154,.5);
+}
+button:hover{transform:scale(1.05);}
+
+img.center-image{
+  width:220px;
+  border-radius:22px;
+  margin-bottom:20px;
+  box-shadow:0 0 25px rgba(255,255,255,.4);
+  animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(.8);}
+  to{opacity:1; transform:scale(1);}
+}
+
+.effects span{
+  position:fixed;
+  bottom:-40px;
+  font-size:26px;
+  animation:float 5s linear infinite;
+  opacity:.9;
+}
+
+@keyframes float{
+  from{transform:translateY(0) rotate(0deg);}
+  to{transform:translateY(-120vh) rotate(360deg);}
+}
+
+.final{
+  font-size:60px;
+  color:#ff6fb7;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="effects" id="effects"></div>
+
+<!-- الصفحة الأولى -->
+<div class="page active" id="page1">
+  <img class="center-image"
+    src="https://i.postimg.cc/fLdgjMp1/e61242f4-a6cf-429b-b976-c9e51c67c81b.jpg"
+    alt="سوستي">
+  <h1>اشتقتيلي؟</h1>
+  <div>
+    <button onclick="yesLove()">نعم</button>
+    <button onclick="noLove()">لا</button>
+  </div>
+</div>
+
+<!-- صفحة لا -->
+<div class="page" id="pageNo">
+  <h2 style="font-size:28px;color:#ffd6e7;">
+    منو مشكل المهم اشتقتلك انا
+  </h2>
+</div>
+
+<!-- صفحة نعم -->
+<div class="page" id="pageYes">
+  <p style="white-space:pre-line;font-size:20px;color:#ffd6e7;">
+و انا اشتقتلك يا سوستي
+انا بشتاقلك بهدوء
+شوق ما بيوجع بس دايمًا حاضر
+
+بحبك حب مريح
+ما فيه ضغط ولا طلبات
+حب صادق طالع من قلبي
+
+وجودك بحياتي احلى شعور
+ولما تغيبي بحس بشي ناقص
+وبشتاقلك كثير
+
+مشاعري ناحيتك ثابتة
+وما بتتغير
+أنا معك لأن قلبي مرتاح
+وبحبك لأنك إنتِ وبس
+  </p>
+</div>
+
+<!-- الصفحة النهائية -->
+<div class="page" id="pageFinal">
+  <div class="final">بحبك يا سوستي ❤️</div>
+</div>
+
+<!-- الأغنية -->
+<div id="ytplayer" style="display:none;">
+  <iframe width="0" height="0"
+    src="https://www.youtube.com/embed/ymBwBEZjU0U?autoplay=1&mute=0&controls=0&loop=1&playlist=ymBwBEZjU0U"
+    frameborder="0" allow="autoplay; encrypted-media">
+  </iframe>
+</div>
+
+<script>
+let effectInterval;
+
+function clearEffects(){
+  clearInterval(effectInterval);
+  document.getElementById("effects").innerHTML="";
+}
+
+function startEffects(symbols){
+  clearEffects();
+  effectInterval=setInterval(()=>{
+    const e=document.createElement("span");
+    e.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDuration=(4+Math.random()*3)+"s";
+    document.getElementById("effects").appendChild(e);
+    setTimeout(()=>e.remove(),7000);
+  },300);
+}
+
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function noLove(){
+  show("pageNo");
+  startEffects(["💔","😔"]);
+}
+
+function yesLove(){
+  document.getElementById("ytplayer").style.display="block";
+  show("pageYes");
+  startEffects(["❤️"]);
+
+  setTimeout(()=>{
+    show("pageFinal");
+    startEffects(["❤️"]);
+  },20000);
+}
+</script>
+
+</body>
+</html>
